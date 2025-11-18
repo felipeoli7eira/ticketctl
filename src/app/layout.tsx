@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import AppHeaderComponent from "@/components/AppHeader";
+import clsx from "clsx";
+import NextAuthProvider from "@/providers/NextAuth";
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -12,13 +14,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode; }>) {
     return (
-        <html lang="en">
-            <body className={inter.className}>
-                <main>
-                    <AppHeaderComponent />
+        <html lang="pt-br">
+            <body className={clsx(inter.className, 'max-h-screen overflow-y-auto max-w-full')}>
+                <NextAuthProvider>
+                    <main>
+                        <AppHeaderComponent />
 
-                    {children}
-                </main>
+                        {children}
+                    </main>
+                </NextAuthProvider>
             </body>
         </html>
     );

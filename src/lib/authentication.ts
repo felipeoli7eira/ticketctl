@@ -1,0 +1,32 @@
+import { PrismaAdapter } from '@auth/prisma-adapter'
+import GoogleProvider from 'next-auth/providers/google'
+import { AuthOptions } from 'next-auth'
+
+import { prisma } from '@/lib/prisma'
+
+export const authOptions: AuthOptions = {
+  adapter: PrismaAdapter(prisma),
+  providers: [
+    GoogleProvider({
+      clientId: process.env.NEXT_AUTH_GOOGLE_PROVIDER_CLIENT_ID!,
+      clientSecret: process.env.NEXT_AUTH_GOOGLE_PROVIDER_CLIENT_SECRET!,
+    }),
+  ],
+    callbacks: {
+        async session({session, token, user}) {
+            session.user = {...session.user, id: user.id} as {
+                id: string;
+                name: string;
+                email: string;
+                image?: string | null | undefined;
+            }
+            return session
+        }
+    }
+//   theme: {
+//     colorScheme: 'auto',
+//   },
+//   pages: {
+//     signIn: '/auth/signin',
+//   },
+}
